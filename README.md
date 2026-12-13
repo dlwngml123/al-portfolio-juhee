@@ -2,7 +2,11 @@
 
 **Juhee Lee | Individual AL Portfolio | DCCS309 Algorithms, Korea University**
 
-**[Watch my presentation: Exhaustive Search, experiments and industry research](https://dlwngml123.github.io/al-portfolio-juhee/video.html)** | [MP4 file](media/juhee-lee-c-part.mp4)
+**[Watch the full Team B2 presentation](https://www.youtube.com/watch?v=2ujhzcLB1ms)**
+
+[Watch my C-part presentation](https://dlwngml123.github.io/al-portfolio-juhee/video.html) | [My C-part MP4 file](media/juhee-lee-c-part.mp4)
+
+The full video provides the original team-project context. My narrated sections are slides **7, 11, 12, 13, 16 and 17**; the other sections are presented by my teammates. This individual portfolio focuses on my own implementation, experiments and analysis, with shared work attributed below.
 
 I built an exhaustive assignment solver and the experiment workflow around it. The question I wanted to answer was practical: how much waiting time can a fast dispatcher save, and how much more computation buys the exact optimum?
 
@@ -231,7 +235,9 @@ For exact search, Branch and Bound is a candidate extension, but pruning needs a
 
 ## Presentation and references
 
-The [individual video](media/juhee-lee-c-part.mp4) joins my recorded segments on Exhaustive Search, destination control, industry dispatch methods, algorithm trade-offs, computation time and peak traffic. These are my contributions to the original presentation (slides 7, 11, 12, 13, 16 and 17). The retained Team B2 slide footer indicates their original context. No teammate narration is included. See the [chapter guide](media/README.md).
+The [full Team B2 video](https://www.youtube.com/watch?v=2ujhzcLB1ms) shows the complete project presentation, including my teammates' explanations of the shared simulator and comparison algorithms. It is linked as team-project context, not as a claim that I authored or narrated every section.
+
+The [individual video](https://dlwngml123.github.io/al-portfolio-juhee/video.html) joins my recorded segments on Exhaustive Search, destination control, industry dispatch methods, algorithm trade-offs, computation time and peak traffic. These are my contributions to the original presentation (slides 7, 11, 12, 13, 16 and 17). The retained Team B2 slide footer indicates their original context. No teammate narration is included in the individual compilation. See the [chapter guide](media/README.md).
 
 1. Tyni, T., & Ylinen, J. (2006). [Evolutionary bi-objective optimisation in the elevator car routing problem](https://doi.org/10.1016/j.ejor.2004.08.027). *European Journal of Operational Research, 169*(3), 960-977.
 2. Sorsa, J. (2019). [Real-time algorithms for the bilevel double-deck elevator dispatching problem](https://doi.org/10.1007/s13675-018-0108-8). *EURO Journal on Computational Optimization, 7*(1), 79-122.

@@ -1,4 +1,12 @@
-# Individual presentation
+# Presentation videos
+
+**[Watch the full Team B2 presentation](https://www.youtube.com/watch?v=2ujhzcLB1ms)**
+
+The full video provides the complete project context. My narrated sections are
+slides 7, 11, 12, 13, 16 and 17. The other sections are my teammates' work and
+narration, not my individual contribution.
+
+## My individual presentation
 
 **[Watch Juhee Lee's C-part presentation](https://dlwngml123.github.io/al-portfolio-juhee/video.html)** | [MP4 file](juhee-lee-c-part.mp4)
 

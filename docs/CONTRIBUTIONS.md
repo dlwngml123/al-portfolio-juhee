@@ -48,6 +48,10 @@ benchmark is silently re-timed or replaced.
 
 ## Presentation
 
-The video contains my six narrated sections only, in their original order:
+The [full Team B2 presentation](https://www.youtube.com/watch?v=2ujhzcLB1ms)
+is linked for project context. It includes my teammates' narration and is not
+submitted as a video authored entirely by me.
+
+The individual compilation contains my six narrated sections only, in their original order:
 slides 7, 11, 12, 13, 16 and 17. The shared slide template is retained as the
 context of that earlier presentation. The compilation is not the full team video.
