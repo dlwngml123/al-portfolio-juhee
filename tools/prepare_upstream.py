@@ -8,9 +8,27 @@ from argparse import ArgumentParser
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
+import ssl
+import subprocess
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def fetch_bytes(url):
+    try:
+        with urlopen(Request(url, headers={"User-Agent": "AL-Portfolio-Juhee"}), timeout=60) as response:
+            return response.read()
+    except URLError as error:
+        # Python.org macOS installs can lack a configured CA bundle. System curl
+        # uses the OS trust store; TLS verification remains enabled in both paths.
+        curl = shutil.which("curl")
+        if not isinstance(error.reason, ssl.SSLCertVerificationError) or not curl:
+            raise
+        return subprocess.run([curl, "--fail", "--location", "--silent", "--show-error",
+                               "--max-time", "60", url], check=True, capture_output=True).stdout
 
 
 def prepare(source=None):
@@ -25,8 +43,7 @@ def prepare(source=None):
             data = destination.read_bytes()
         else:
             url = f"https://raw.githubusercontent.com/{lock['repository']}/{lock['commit']}/{name}"
-            with urlopen(Request(url, headers={"User-Agent": "AL-Portfolio-Juhee"}), timeout=60) as response:
-                data = response.read()
+            data = fetch_bytes(url)
         if sha256(data).hexdigest() != expected:
             raise ValueError(f"Dependency checksum mismatch: {name}")
         payloads[name] = data

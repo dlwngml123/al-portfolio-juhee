@@ -2,7 +2,7 @@
 
 **Juhee Lee | Individual AL Portfolio | DCCS309 Algorithms, Korea University**
 
-**[Watch my presentation: Exhaustive Search, experiments and industry research](media/juhee-lee-c-part.mp4)**
+**[Watch my presentation: Exhaustive Search, experiments and industry research](https://dlwngml123.github.io/al-portfolio-juhee/video.html)** | [MP4 file](media/juhee-lee-c-part.mp4)
 
 I built an exhaustive assignment solver and the experiment workflow around it. The question I wanted to answer was practical: how much waiting time can a fast dispatcher save, and how much more computation buys the exact optimum?
 

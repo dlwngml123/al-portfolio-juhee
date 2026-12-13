@@ -1,6 +1,6 @@
 # Individual presentation
 
-**[Watch Juhee Lee's C-part presentation](juhee-lee-c-part.mp4)**
+**[Watch Juhee Lee's C-part presentation](https://dlwngml123.github.io/al-portfolio-juhee/video.html)** | [MP4 file](juhee-lee-c-part.mp4)
 
 Length: approximately 5 minutes 15 seconds. English narration, H.264 video and
 AAC audio. The file combines only my recorded presentation sections, with
