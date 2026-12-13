@@ -1,0 +1,33 @@
+{
+  "author": "Juhee Lee",
+  "original_repository": "dlwngml123/elevator-dispatching",
+  "source_commit": "7052fb870de95167a48bb82f133fd7bf768ffcef",
+  "individual_files": {
+    "algorithms/exhaustive.py": {
+      "original_path": "algorithms/exhaustive.py",
+      "original_sha256": "af0ac60d68d509f518bed89b07252625501ce0a9a2d4ba7ceb5a2f9eb194eb47",
+      "portfolio_sha256": "f84addd92e5733e01745e28eae2d882879585b16ef661d182e52165b09262fc0"
+    },
+    "experiment/generate.py": {
+      "original_path": "experiment/generate.py",
+      "original_sha256": "0751879a37969a496bac8a856d0e2f38aaea4ba891f3343a69d498c9131df13f",
+      "portfolio_sha256": "7cf5e074ec3bcd7f672f248883b4b6325b7df749c8dd9c4d68f705dee086f03c"
+    },
+    "experiment/run.py": {
+      "original_path": "experiment/run.py",
+      "original_sha256": "f4489889125d1ed4e286654dd83f026f1230bb844734f36bf3fa99212bed0624",
+      "portfolio_sha256": "7e038124113403d558e469be8c381db09295d9958f0122f828f6b353cddae60e"
+    },
+    "experiment/plot.py": {
+      "original_path": "experiment/plot.py",
+      "original_sha256": "eed65a27297a9f62d8b9fde55c44eb34bd29ea6e322872d718e4ed6540be561e",
+      "portfolio_sha256": "0a83920d6eceff75626ad0da552833825612dbd7866588ceffdd61b4241dbc15"
+    },
+    "experiment/test_c.py": {
+      "original_path": "experiment/test_c.py",
+      "original_sha256": "ce24c37cb57f69049aec6d73a12389ea356a995f218f10c6ae1d010930a93bdf",
+      "portfolio_sha256": "1818ec7838c81da5ff07c3d266a1299dbb79d115792faf96763944f3771c5651"
+    }
+  },
+  "adaptation": "English comments, docstrings and CLI messages; dependency loading; presentation-matched plot colors. Executable AST otherwise preserved."
+}

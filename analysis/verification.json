@@ -1,0 +1,18 @@
+{
+  "verification_kind": "Re-scoring and data audit; no runtime remeasurement",
+  "dependency_commit": "7052fb870de95167a48bb82f133fd7bf768ffcef",
+  "inputs_regenerated": 480,
+  "rows_checked": 1920,
+  "saved_assignments_rescored": 1740,
+  "statuses": {
+    "ok": 1740,
+    "skipped": 180
+  },
+  "summary_groups_checked": 64,
+  "plots_generated": 8,
+  "local_search_vs_ewt_avg_wait": {
+    "better": 227,
+    "equal": 253,
+    "worse": 0
+  }
+}

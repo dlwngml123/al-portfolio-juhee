@@ -1,0 +1,33 @@
+{
+  "individual_c_tests_passed": 15,
+  "archived_csv_unchanged": true,
+  "c_source_ast_parity_except_documentation_bootstrap_and_plot_colors": {
+    "algorithms/exhaustive.py": true,
+    "experiment/generate.py": true,
+    "experiment/run.py": true,
+    "experiment/plot.py": true,
+    "experiment/test_c.py": true
+  },
+  "relative_markdown_links_valid": true,
+  "english_readme": true,
+  "external_implementations_not_vendored": true,
+  "smoke_input_instances": 8,
+  "smoke_result_rows": 32,
+  "smoke_plots_generated": 8,
+  "individual_video": {
+    "path": "media/juhee-lee-c-part.mp4",
+    "duration_seconds": 314.786,
+    "width": 1280,
+    "height": 720,
+    "has_audio": true,
+    "sha256": "0ac0fe8946ca1c2fb44a490f026fc2b05daa701a5f620b22af2267faf742c02a",
+    "chapters_original_slides": [
+      7,
+      11,
+      12,
+      13,
+      16,
+      17
+    ]
+  }
+}
