@@ -2,7 +2,7 @@
 
 **Juhee Lee | Individual AL Portfolio | DCCS309 Algorithms, Korea University**
 
-**[Watch the full Team B2 presentation](https://www.youtube.com/watch?v=2ujhzcLB1ms)**
+**[Watch the full Team B2 presentation](https://drive.google.com/file/d/1FZQ17DdrKsi7C2iudUy4asHsP3iuTDEB/view?usp=drive_link)**
 
 [Watch my C-part presentation](https://dlwngml123.github.io/al-portfolio-juhee/video.html) | [My C-part MP4 file](media/juhee-lee-c-part.mp4)
 
@@ -235,7 +235,7 @@ For exact search, Branch and Bound is a candidate extension, but pruning needs a
 
 ## Presentation and references
 
-The [full Team B2 video](https://www.youtube.com/watch?v=2ujhzcLB1ms) shows the complete project presentation, including my teammates' explanations of the shared simulator and comparison algorithms. It is linked as team-project context, not as a claim that I authored or narrated every section.
+The [full Team B2 video](https://drive.google.com/file/d/1FZQ17DdrKsi7C2iudUy4asHsP3iuTDEB/view?usp=drive_link) shows the complete project presentation, including my teammates' explanations of the shared simulator and comparison algorithms. It is linked as team-project context, not as a claim that I authored or narrated every section.
 
 The [individual video](https://dlwngml123.github.io/al-portfolio-juhee/video.html) joins my recorded segments on Exhaustive Search, destination control, industry dispatch methods, algorithm trade-offs, computation time and peak traffic. These are my contributions to the original presentation (slides 7, 11, 12, 13, 16 and 17). The retained Team B2 slide footer indicates their original context. No teammate narration is included in the individual compilation. See the [chapter guide](media/README.md).
 

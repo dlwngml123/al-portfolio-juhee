@@ -48,7 +48,7 @@ benchmark is silently re-timed or replaced.
 
 ## Presentation
 
-The [full Team B2 presentation](https://www.youtube.com/watch?v=2ujhzcLB1ms)
+The [full Team B2 presentation](https://drive.google.com/file/d/1FZQ17DdrKsi7C2iudUy4asHsP3iuTDEB/view?usp=drive_link)
 is linked for project context. It includes my teammates' narration and is not
 submitted as a video authored entirely by me.
 

@@ -1,6 +1,6 @@
 # Presentation videos
 
-**[Watch the full Team B2 presentation](https://www.youtube.com/watch?v=2ujhzcLB1ms)**
+**[Watch the full Team B2 presentation](https://drive.google.com/file/d/1FZQ17DdrKsi7C2iudUy4asHsP3iuTDEB/view?usp=drive_link)**
 
 The full video provides the complete project context. My narrated sections are
 slides 7, 11, 12, 13, 16 and 17. The other sections are my teammates' work and
