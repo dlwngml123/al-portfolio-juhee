@@ -10,11 +10,11 @@ The full video provides the original team-project context. My narrated sections 
 
 I built an exhaustive assignment solver and the experiment workflow around it. The question I wanted to answer was practical: how much waiting time can a fast dispatcher save, and how much more computation buys the exact optimum?
 
-At ten requests and three elevators, my solver checks **59,049 assignments**. In normal traffic it found a mean optimum of **11.74 seconds**, compared with **15.44 seconds** for the external EWT Greedy baseline. That improvement required **4.44 seconds of computation per input**, versus **1.70 milliseconds** for EWT. Exact search made the quality gap measurable, while also showing why enumeration is useful primarily as a small-input benchmark.
+At ten requests and three elevators, my solver checks **59,049 assignments**. In normal traffic it found a mean optimum of **11.74 seconds**, compared with **15.44 seconds** for Jungbin Oh's EWT Greedy baseline. That improvement required **4.44 seconds of computation per input**, versus **1.70 milliseconds** for EWT. Exact search made the quality gap measurable, while also showing why enumeration is useful primarily as a small-input benchmark.
 
 ## My contribution and the evidence
 
-This portfolio documents my **Part C** contribution to the earlier elevator project. I prepared this individual article around my implementation, experiment records, analysis and presentation. The code retained here is my C implementation, with English comments and a small dependency-loading adaptation.
+This portfolio documents my **Part C** contribution to the earlier elevator project. I prepared this individual article around my implementation, experiment records, analysis and presentation. The repository also includes the original A/B implementations so readers can inspect and run the complete comparison from one checkout. Including that team code does not make it my individual contribution.
 
 | Work I completed | Evidence in this repository |
 |---|---|
@@ -26,7 +26,25 @@ This portfolio documents my **Part C** contribution to the earlier elevator proj
 | Running and organizing the 30-seed comparison | [`data/final_30seeds/`](data/final_30seeds/) |
 | Industry research and my recorded presentation segments | [Industry comparison](#what-the-industry-comparison-tells-me), [video](media/juhee-lee-c-part.mp4) |
 
-**Dependencies and attribution.** Taehyung Kim implemented the shared simulator. Jungbin Oh implemented Nearest-Car, EWT Greedy and Local Search. Their implementations are external dependencies, downloaded separately at a fixed commit; they are not included as my source code. I measured them as comparison methods using my runner. See [contribution boundaries](docs/CONTRIBUTIONS.md) and the [pinned dependency manifest](external.lock.json).
+**Team code and attribution.** My C implementation and individually written analysis are distinguished from the following team code. The A/B files are included unchanged from the cited source revision, with their original comments preserved. See [contribution boundaries](docs/CONTRIBUTIONS.md) and the [team-source manifest](team_sources.lock.json).
+
+| Responsibility | Original contributor | Code included here |
+|---|---|---|
+| Shared simulator and round-robin interface example, Part A | Taehyung Kim | [`simulator.py`](simulator.py), [`algorithms/round_robin.py`](algorithms/round_robin.py) |
+| Nearest-Car, EWT Greedy and Local Search, Part B | Jungbin Oh | [`nearest_car.py`](algorithms/nearest_car.py), [`ewt_greedy.py`](algorithms/ewt_greedy.py), [`local_search.py`](algorithms/local_search.py) |
+| Shared simulator and baseline regression tests, Part B | Jungbin Oh | [`tests/`](tests/) |
+| Exhaustive Search and experiment workflow, Part C | Juhee Lee | [`exhaustive.py`](algorithms/exhaustive.py), [`experiment/`](experiment/) |
+
+### How the complete comparison fits together
+
+| Method | Information available | Assignment decision |
+|---|---|---|
+| Nearest-Car, Part B | Requests received so far, online | Advance the simulator to the call time, then compare distances to all cars |
+| EWT Greedy, Part B | Requests received so far, online | Simulate each candidate car and minimize predicted average wait over the requests seen so far |
+| Local Search, Part B | Full request list, offline | Start from the complete EWT assignment and immediately accept a single-request reassignment when total wait decreases; stop after a pass without improvement or 50 passes |
+| Exhaustive Search, my Part C | Full request list, offline | Simulate every fixed assignment and select the exact minimum under the shared rules |
+
+All four methods use the same simulator. Round-robin is retained only as the original interface example; it is not a fifth method in the final experiment. The sections below focus on the exact solver and comparison workflow I implemented.
 
 ## The problem I measured
 
@@ -118,9 +136,9 @@ All tables below use the archived November measurements. I re-generated the figu
 
 | Method | Role / author | Mean wait at N=10 (s) | Computation time at N=10 |
 |---|---|---:|---:|
-| Nearest-Car | External online baseline, Jungbin Oh | 24.66 | 0.062 ms |
-| EWT Greedy | External online baseline, Jungbin Oh | 15.44 | 1.704 ms |
-| Local Search | External offline baseline, Jungbin Oh | 14.01 | 3.659 ms |
+| Nearest-Car | Team online baseline, Jungbin Oh | 24.66 | 0.062 ms |
+| EWT Greedy | Team online baseline, Jungbin Oh | 15.44 | 1.704 ms |
+| Local Search | Team offline baseline, Jungbin Oh | 14.01 | 3.659 ms |
 | **Exhaustive Search** | **My offline exact benchmark** | **11.74** | **4,437 ms** |
 
 From N=8 to N=10, mean normal-traffic Exhaustive runtime rises from about 0.413 s to 4.437 s, a **10.7-fold increase**. The candidates increase ninefold; each simulation also processes a larger input. At N=10, Exhaustive takes about **2,604 times** the EWT runtime. This makes a useful baseline expensive even on small workloads.
@@ -163,7 +181,7 @@ At N=10, Nearest-Car minus EWT mean wait is **9.22 s in normal traffic** and **1
 
 *Figure 4. Maximum wait is calculated within each input and then averaged across thirty seeds. It is not the single largest wait over the entire experiment.*
 
-The external Local Search baseline accepts improvements in total wait, which also reduces the average at fixed N. In peak N=50, however, its mean maximum wait increases by about **5.87 s** relative to EWT. Recording both metrics prevented me from presenting the lower average as an improvement for every passenger. A future experiment could impose a maximum-wait constraint or use a multi-objective score; I did not include such a modification in this final comparison.
+The team's Local Search baseline accepts improvements in total wait, which also reduces the average at fixed N. In peak N=50, however, its mean maximum wait increases by about **5.87 s** relative to EWT. Recording both metrics prevented me from presenting the lower average as an improvement for every passenger. A future experiment could impose a maximum-wait constraint or use a multi-objective score; I did not include such a modification in this final comparison.
 
 ## What the industry comparison tells me
 
@@ -190,8 +208,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 
-# Four attributed external dependencies, pinned and SHA-256 checked.
-python3 tools/prepare_upstream.py
+# Check that the included A/B source files match the credited team revision.
+python3 tools/verify_team_sources.py
+
+# The team's 27 shared simulator and baseline tests.
+python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 # My 15 solver and experiment tests.
 python3 -m unittest experiment.test_c -v
@@ -212,19 +233,20 @@ python3 -m experiment.run --n 2 4 6 8 10 20 30 50 \
   --output results/reproduced/results.csv
 ```
 
-The downloader can also verify an existing checkout offline: `python3 tools/prepare_upstream.py --source /path/to/elevator-dispatching`. New timings depend on hardware and background activity. The original environment is preserved in [`source_environment.json`](data/final_30seeds/source_environment.json); its source hashes refer to the original project version, not the English-comment adaptation here.
+The simulator and comparison algorithms are included locally, so no team-code download is needed after cloning. The source checker works offline. New timings depend on hardware and background activity. The original environment is preserved in [`source_environment.json`](data/final_30seeds/source_environment.json); its source hashes refer to the original project version, not the English-comment adaptation of my C files here.
 
 ```text
-algorithms/exhaustive.py       My exact assignment solver
+simulator.py                  Part A simulator, Taehyung Kim
+algorithms/                   Part B baselines, Part A example and my Part C solver
 experiment/                   My generator, runner, plots and tests
-tools/                        Dependency setup and data verification
-external.lock.json            Version and hashes of external A/B dependencies
+tests/                        Shared simulator and baseline tests, Jungbin Oh
+tools/                        Team-source checks and experiment-data verification
+team_sources.lock.json        Original revision and hashes of included A/B files
 data/final_30seeds/            My archived measurement and generated inputs
 analysis/                     Recomputed summary and audit results
 assets/                       Figures regenerated from the archived CSV
 media/                        My C-part video and chapter guide
 docs/                         Contribution boundaries and source provenance
-.external/                    Downloaded dependencies, ignored by Git
 ```
 
 ## What I would change next
@@ -241,7 +263,7 @@ The [individual video](https://dlwngml123.github.io/al-portfolio-juhee/video.htm
 
 1. Tyni, T., & Ylinen, J. (2006). [Evolutionary bi-objective optimisation in the elevator car routing problem](https://doi.org/10.1016/j.ejor.2004.08.027). *European Journal of Operational Research, 169*(3), 960-977.
 2. Sorsa, J. (2019). [Real-time algorithms for the bilevel double-deck elevator dispatching problem](https://doi.org/10.1007/s13675-018-0108-8). *EURO Journal on Computational Optimization, 7*(1), 79-122.
-3. [Original project at the pinned source revision](https://github.com/dlwngml123/elevator-dispatching/tree/7052fb870de95167a48bb82f133fd7bf768ffcef). Shared simulator and comparison algorithms by the credited teammates; input generation, exact solver, measurements and plotting by Juhee Lee. The original 42-test total covered the integrated project; this repository runs my 15 C tests.
+3. [Original project at the pinned source revision](https://github.com/dlwngml123/elevator-dispatching/tree/7052fb870de95167a48bb82f133fd7bf768ffcef). Shared simulator and comparison algorithms by the credited teammates; input generation, exact solver, measurements and plotting by Juhee Lee. This repository includes the team's 27 shared tests and my 15 C tests, for 42 tests in total.
 4. Manufacturer sources are linked alongside their claims in the industry table. Product descriptions were reviewed as context, not as independent performance tests.
 
-**AI assistance.** I used ChatGPT/Codex for assistance with parts of my C implementation, tests, documentation and presentation preparation. This portfolio reuses those assisted C artifacts and adds an individually scoped article and verification workflow. The benchmark values come from the archived CSV; the recorded presentation is my own narration. Attribution of the external A/B implementations is separate from this disclosure.
+**AI assistance.** I used ChatGPT/Codex for assistance with parts of my C implementation, tests, documentation and presentation preparation. This portfolio reuses those assisted C artifacts and adds an individually scoped article and verification workflow. The benchmark values come from the archived CSV; the recorded presentation is my own narration. Attribution of the included A/B implementations is separate from this disclosure.

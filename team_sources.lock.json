@@ -1,0 +1,29 @@
+{
+  "repository": "dlwngml123/elevator-dispatching",
+  "commit": "7052fb870de95167a48bb82f133fd7bf768ffcef",
+  "storage": "Included locally with original bytes and contributor attribution",
+  "files": {
+    "simulator.py": "14ecb3cf9484a126188fab2cb1e86c7e01405b0d339c18665101d911e4032692",
+    "algorithms/nearest_car.py": "3d493149e74865e8265642ad0a9608ff06c0e667a2b8ddda439daf81ce4e413d",
+    "algorithms/ewt_greedy.py": "2a4da00469efe6d3b33d641d7b05d69644d75caeb242a383670fdbe3088cef94",
+    "algorithms/local_search.py": "051e1c24e44c92979312c354dd6a09b52d7c979dd1e96a4d0c766064ec685f52",
+    "algorithms/round_robin.py": "a79205bafd169dce072b795a5a3c7c4d14e84e55fbc54e625b71bdcc9ae1f613",
+    "tests/_path.py": "4c41d3d6d6bb11dad06eb6369d00276bf9fef5b30feb3fde87cb669c44cf2a5e",
+    "tests/test_simulator.py": "9c08aee806cab0dc17d43cf92fcf45a058dac34c70f42e96ad2a523f56125a1f",
+    "tests/test_algorithms.py": "0b64b4050dd95ddb123f1f45c037e69dfde6019ce32003d1d5cea1bbc6d2099f"
+  },
+  "contributors": {
+    "Taehyung Kim": [
+      "simulator.py",
+      "algorithms/round_robin.py"
+    ],
+    "Jungbin Oh": [
+      "algorithms/nearest_car.py",
+      "algorithms/ewt_greedy.py",
+      "algorithms/local_search.py",
+      "tests/_path.py",
+      "tests/test_simulator.py",
+      "tests/test_algorithms.py"
+    ]
+  }
+}

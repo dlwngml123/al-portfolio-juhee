@@ -25,4 +25,4 @@ resizing for a consistent 1280 x 720 canvas. The original narration is preserved
 
 This is a compilation of my earlier recordings, not a new experiment recording.
 The slides retain the original Team B2 footer. The repository article identifies
-the shared simulator and external algorithm authors separately.
+the shared simulator and baseline algorithm authors separately.

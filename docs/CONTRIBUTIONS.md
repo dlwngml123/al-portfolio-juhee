@@ -11,17 +11,25 @@ contributions in a new individual article.
 The archived measurements evaluate several people's implementations. Ownership
 of a measurement workflow is distinct from authorship of every algorithm it runs.
 
-## External implementations
+## Included team implementations
 
-| Original responsibility | Contributor | Files downloaded as dependencies |
+| Original responsibility | Contributor | Included files |
 |---|---|---|
-| Shared simulator (Part A) | Taehyung Kim | `simulator.py` |
+| Shared simulator and interface example (Part A) | Taehyung Kim | `simulator.py`, `algorithms/round_robin.py` |
 | Comparison algorithms (Part B) | Jungbin Oh | `nearest_car.py`, `ewt_greedy.py`, `local_search.py` |
+| Shared simulator and baseline tests (Part B) | Jungbin Oh | `tests/_path.py`, `tests/test_simulator.py`, `tests/test_algorithms.py` |
 
-These four files are not tracked here. The setup script fetches and verifies
-them into the Git-ignored `.external/upstream/` directory. The versions and
-SHA-256 hashes are explicit in [`external.lock.json`](../external.lock.json).
-No A/B simulator tests or presentation narration are submitted as my own work.
+These eight files are included locally so readers can inspect the simulator,
+all four methods used in the final experiment, and their shared tests without
+downloading code separately. Round-robin is an interface example only and is not
+part of the final comparison. The original bytes and comments are preserved.
+The revision and SHA-256 hashes are recorded in
+[`team_sources.lock.json`](../team_sources.lock.json).
+
+This repository's new README and analysis are an individual portfolio. Including
+the team code provides the executable project context; it does not transfer
+authorship of the A/B implementations or tests to Juhee Lee. The 27 shared tests
+and Juhee Lee's 15 C tests are reported separately.
 
 ## Origin and adaptation of my implementation
 
@@ -32,17 +40,18 @@ The exact source hashes are recorded in
 [`implementation_provenance.json`](implementation_provenance.json).
 
 For the individual repository I translated C comments and messages into English
-and added dependency-path initialization. Plot colors match my presentation.
+and retained path setup for direct script execution. Plot colors match my presentation.
 The exhaustive enumeration, scoring
 order, random generation and timer boundaries were retained. New verification
-and setup tools support this repository's separate structure.
+and source-provenance tools support this repository's separate structure.
 
 ## Data and figures
 
 `data/final_30seeds/` preserves my experiment records and generated inputs from
 November 4. `source_environment.json` and `source_verification.json` are original
 integrated-project records, not claims that I personally implemented all 42
-tests. `analysis/verification.json` records this portfolio's separate audit.
+tests. The 27 shared tests are now included with their own attribution.
+`analysis/verification.json` records this portfolio's separate audit.
 The figures in `assets/` are regenerated from that archived CSV. No final
 benchmark is silently re-timed or replaced.
 

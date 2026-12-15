@@ -1,12 +1,7 @@
-"""My exact solver, with explicitly attributed external comparison methods.
+"""Team comparison algorithms and Juhee Lee's Part C exact solver.
 
-Run tools/prepare_upstream.py before using the shared simulator or baselines.
-Their files remain outside the tracked individual portfolio.
+Part A: round-robin interface example by Taehyung Kim.
+Part B: Nearest-Car, EWT Greedy and Local Search by Jungbin Oh.
+Part C: Exhaustive Search by Juhee Lee.
+See docs/CONTRIBUTIONS.md for source provenance and contribution boundaries.
 """
-from pathlib import Path
-import sys
-
-_upstream = Path(__file__).resolve().parents[1] / ".external" / "upstream"
-if (_upstream / "simulator.py").is_file():
-    sys.path.append(str(_upstream))
-    __path__.append(str(_upstream / "algorithms"))

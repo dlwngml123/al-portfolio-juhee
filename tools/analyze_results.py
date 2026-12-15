@@ -14,7 +14,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import algorithms
 from simulator import simulate
 from experiment.generate import generate_instance
 from experiment.plot import create_plots, load_results
@@ -22,9 +21,9 @@ from experiment.run import summarize, write_csv
 
 
 def main():
-    lock = json.loads((ROOT / "external.lock.json").read_text())
+    lock = json.loads((ROOT / "team_sources.lock.json").read_text())
     for name, digest in lock["files"].items():
-        assert sha256((ROOT / ".external/upstream" / name).read_bytes()).hexdigest() == digest, name
+        assert sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
     folder = ROOT / "data/final_30seeds"
     rows = load_results(folder / "results.csv")
     assert len(rows) == 1920
@@ -104,7 +103,7 @@ def main():
     write_csv(output / "summary.csv", rebuilt, list(rebuilt[0]))
     figures = create_plots(folder / "results.csv", ROOT / "assets")
     report = {"verification_kind": "Re-scoring and data audit; no runtime remeasurement",
-              "dependency_commit": lock["commit"], "inputs_regenerated": len(cases),
+              "team_source_commit": lock["commit"], "inputs_regenerated": len(cases),
               "rows_checked": len(rows), "saved_assignments_rescored": rescored,
               "statuses": dict(Counter(r["status"] for r in rows)),
               "summary_groups_checked": len(rebuilt), "plots_generated": len(figures),

@@ -1,6 +1,6 @@
 {
   "verification_kind": "Re-scoring and data audit; no runtime remeasurement",
-  "dependency_commit": "7052fb870de95167a48bb82f133fd7bf768ffcef",
+  "team_source_commit": "7052fb870de95167a48bb82f133fd7bf768ffcef",
   "inputs_regenerated": 480,
   "rows_checked": 1920,
   "saved_assignments_rescored": 1740,

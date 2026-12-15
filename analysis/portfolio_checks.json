@@ -10,7 +10,6 @@
   },
   "relative_markdown_links_valid": true,
   "english_readme": true,
-  "external_implementations_not_vendored": true,
   "smoke_input_instances": 8,
   "smoke_result_rows": 32,
   "smoke_plots_generated": 8,
@@ -30,6 +29,12 @@
       17
     ]
   },
-  "clean_dependency_download_verified": true,
-  "video_player_url": "https://dlwngml123.github.io/al-portfolio-juhee/video.html"
+  "video_player_url": "https://dlwngml123.github.io/al-portfolio-juhee/video.html",
+  "team_source_files_included": 8,
+  "team_source_files_match_original_sha256": true,
+  "team_shared_tests_passed": 27,
+  "all_project_tests_passed": 42,
+  "local_team_imports_verified": true,
+  "team_code_requires_separate_download": false,
+  "readme_and_contributions_distinguish_personal_and_team_work": true
 }

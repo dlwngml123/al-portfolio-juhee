@@ -6,7 +6,7 @@
     "algorithms/exhaustive.py": {
       "original_path": "algorithms/exhaustive.py",
       "original_sha256": "af0ac60d68d509f518bed89b07252625501ce0a9a2d4ba7ceb5a2f9eb194eb47",
-      "portfolio_sha256": "f84addd92e5733e01745e28eae2d882879585b16ef661d182e52165b09262fc0"
+      "portfolio_sha256": "5e1017b5f4b8e9fc669e2ce5fb0286ef1fdc6246d050f75df67c051f0f396f19"
     },
     "experiment/generate.py": {
       "original_path": "experiment/generate.py",
@@ -29,5 +29,5 @@
       "portfolio_sha256": "1818ec7838c81da5ff07c3d266a1299dbb79d115792faf96763944f3771c5651"
     }
   },
-  "adaptation": "English comments, docstrings and CLI messages; dependency loading; presentation-matched plot colors. Executable AST otherwise preserved."
+  "adaptation": "English comments, docstrings and CLI messages; direct-script path setup; presentation-matched plot colors. C algorithm and experiment logic retained. A/B source is included verbatim and recorded separately in team_sources.lock.json."
 }
